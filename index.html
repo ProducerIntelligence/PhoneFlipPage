@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -30,7 +30,7 @@
   .chip{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.03)}
   .form-card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);position:sticky;top:22px}
   label{display:block;margin:10px 0 6px;font-size:13px;color:#ddd}
-  input[type=text], input[type=tel], input[type=email], select, textarea{
+  input[type=text], input[type=tel], input[type=email], textarea{
     width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:transparent;color:var(--muted);
   }
   .row{display:flex;gap:10px}
@@ -45,6 +45,36 @@
   .status{margin-top:12px;padding:12px;border-radius:10px;display:none;font-weight:700;}
   .status.success{background:linear-gradient(90deg,#0a662a, #0b8b46);color:white;}
   .status.error{background:#8b1e1e;color:white;}
+  #imagePreview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .preview-item {
+    position: relative;
+    display: inline-block;
+  }
+  .preview-item img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .remove-btn {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 13px;
+  }
   @media(max-width:880px){
     main{grid-template-columns:1fr}
     .form-card{position:static}
@@ -57,124 +87,63 @@
     <div class="logo">IE</div>
     <div>
       <h1>InnovativeElectronics</h1>
-      <p class="lead">We buy phones for cash — get a quote in minutes.</p>
+      <p class="lead">Fill out this form and I'll get back to you with a quote within the same day.</p>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <h2 style="color:white;margin:0 0 8px">Get a fast, fair offer for your phone</h2>
-      <p class="muted">Fill the form with the phone details — we’ll text & email you a quote immediately and call if needed.</p>
+      <h2 style="color:white;margin:0 0 8px">Get a fast, fair offer for your electronics</h2>
+      <p class="muted">We buy Apple products, Samsungs, consoles, cameras, laptops, and more — same-day quotes available!</p>
 
       <div class="benefits">
-        <div class="chip"><strong>Instant quote</strong><div class="small">No wait — get an initial offer now</div></div>
-        <div class="chip"><strong>Top dollar paid</strong><div class="small">We price fairly, based on condition & IMEI</div></div>
-        <div class="chip"><strong>Fast pickup</strong><div class="small">Local pickup or drop-off options</div></div>
-        <div class="chip"><strong>Secure</strong><div class="small">We wipe devices before resale</div></div>
+        <div class="chip"><strong>Instant quotes</strong><div class="small">Same-day response guaranteed</div></div>
+        <div class="chip"><strong>Top dollar paid</strong><div class="small">We pay fair and fast</div></div>
+        <div class="chip"><strong>Fast pickup</strong><div class="small">Pickup or drop-off options</div></div>
+        <div class="chip"><strong>Trusted & secure</strong><div class="small">Your info stays private</div></div>
       </div>
 
       <h3 style="color:white;margin-top:18px">How it works</h3>
       <ol style="margin:8px 0 0;padding-left:20px;color:#bfbfbf">
-        <li>Enter device details and IMEI</li>
-        <li>Receive same day email or SMS with a quote</li>
-        <li>Accept the offer & schedule pickup</li>
+        <li>Enter your details below</li>
+        <li>We’ll text or email your quote the same day</li>
+        <li>Accept and get paid fast</li>
       </ol>
+
+      <h3 style="color:white;margin-top:18px">Testimonials</h3>
+      <div class="chip"><strong>“Got paid the same day!”</strong><div class="small">– Jessica M., iPhone 13 seller</div></div>
+      <div class="chip"><strong>“Super easy and quick.”</strong><div class="small">– David R., MacBook seller</div></div>
+      <div class="chip"><strong>“Best offer I got anywhere.”</strong><div class="small">– Aisha K., PS5 seller</div></div>
     </section>
 
     <aside class="form-card">
-      <form id="quoteForm">
+      <form id="quoteForm" action="https://formspree.io/f/xldpppqq" method="POST" enctype="multipart/form-data">
         <label>Full name <span class="small">*</span></label>
         <input type="text" name="name" required placeholder="John Doe" />
 
         <div class="row">
           <div>
             <label>Phone number <span class="small">*</span></label>
-            <input type="tel" name="phone" required placeholder="(951) 376-4778" />
+            <input type="tel" name="phone" required placeholder="999-999-9999" />
           </div>
           <div>
-            <label>Email (optional)</label>
-            <input type="email" name="email" placeholder="innovativeforeigners@gmail.com" />
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com" />
           </div>
         </div>
 
-        <label>Phone Brand & Model</label>
-        <input type="text" name="model" placeholder="iPhone 12 Pro Max" />
+        <label>Location</label>
+        <input type="text" name="location" placeholder="City, State" />
 
-        <div class="row">
-          <div>
-            <label>Storage</label>
-            <select name="storage">
-              <option value="">Select</option>
-              <option>64 GB</option>
-              <option>128 GB</option>
-              <option>256 GB</option>
-              <option>512 GB</option>
-              <option>1 TB</option>
-            </select>
-          </div>
-          <div>
-            <label>Carrier</label>
-            <select name="carrier">
-              <option value="">Select</option>
-              <option>Unlocked</option>
-              <option>Verizon</option>
-              <option>AT&T</option>
-              <option>T-Mobile</option>
-              <option>Metro</option>
-              <option>Other</option>
-            </select>
-          </div>
-        </div>
+        <label>What type of device(s) are you selling?</label>
+        <textarea name="devices" rows="2" placeholder="Example: iPhone 14 Pro Max, PS5, Canon Camera" required></textarea>
 
-        <div class="row">
-          <div>
-            <label>Unlocked?</label>
-            <select name="unlocked">
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>Not sure</option>
-            </select>
-          </div>
-          <div>
-            <label>Powers on?</label>
-            <select name="powers_on">
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>Only charges</option>
-            </select>
-          </div>
-        </div>
-
-        <label>Condition</label>
-        <select name="condition">
-          <option value="">Select</option>
-          <option>Like New</option>
-          <option>Lightly Used</option>
-          <option>Cracked Screen</option>
-          <option>Back Cracked</option>
-          <option>Water Damage</option>
-          <option>Heavy Damage</option>
-        </select>
-
-        <label>Accessories included</label>
-        <input type="text" name="accessories" placeholder="Charger, box, headphones, none" />
-
-        <label>IMEI / Serial Number <span class="small">*</span></label>
-        <input type="text" name="imei" required placeholder="15-digit IMEI or serial" />
-
-        <label>Preferred contact</label>
-        <select name="preferred_contact">
-          <option>Text</option>
-          <option>Call</option>
-          <option>Email</option>
-        </select>
+        <label>Upload pictures (optional)</label>
+        <input type="file" name="images" id="imageUpload" multiple accept="image/*" />
+        <div id="imagePreview"></div>
 
         <label>Additional notes</label>
-        <textarea name="notes" rows="3" placeholder="Repairs, buyback reason, etc."></textarea>
-
-        <div style="margin-top:8px" class="small">By submitting, you agree we may contact you by phone or email about this request.</div>
+        <textarea name="notes" rows="3" placeholder="Condition, accessories, or other info..."></textarea>
 
         <button type="submit" class="btn">Get My Quote</button>
         <div id="status" class="status"></div>
@@ -182,72 +151,50 @@
 
       <div style="margin-top:14px;font-size:13px;color:#bdbdbd">
         <strong>Need help?</strong>
-        <div class="small">Call or text: <span id="yourPhone">1-951-376-4778</span></div>
+        <div class="small">Call or text: (951) 376-4778</div>
       </div>
     </aside>
   </main>
 
   <footer>
-    <div class="small">InnovativeElectronics • Secure offers • We pay cash for electronics!</div>
+    <div class="small">InnovativeElectronics • Same-day quotes • Trusted by hundreds of local sellers</div>
   </footer>
 </div>
 
 <script>
-  const form = document.getElementById('quoteForm');
-  const status = document.getElementById('status');
+  const imageUpload = document.getElementById('imageUpload');
+  const imagePreview = document.getElementById('imagePreview');
+  let uploadedImages = [];
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.style.display = 'none';
-    status.textContent = '';
+  imageUpload.addEventListener('change', (e) => {
+    const newFiles = Array.from(e.target.files);
+    uploadedImages = uploadedImages.concat(newFiles);
 
-    const formData = new FormData(form);
+    imagePreview.innerHTML = '';
+    uploadedImages.forEach((file, index) => {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const div = document.createElement('div');
+        div.classList.add('preview-item');
+        div.innerHTML = `
+          <img src="${event.target.result}" alt="Preview">
+          <button type="button" class="remove-btn" data-index="${index}">&times;</button>
+        `;
+        imagePreview.appendChild(div);
+      };
+      reader.readAsDataURL(file);
+    });
 
-    if(!formData.get('name') || !formData.get('phone') || !formData.get('imei')){
-      status.style.display = 'block';
-      status.className = 'status error';
-      status.textContent = 'Please fill in your name, phone number, and IMEI.';
-      return;
-    }
+    imageUpload.value = ''; // allow selecting more files later
+  });
 
-    const data = {
-      name: formData.get('name'),
-      phone: formData.get('phone'),
-      email: formData.get('email'),
-      model: formData.get('model'),
-      storage: formData.get('storage'),
-      carrier: formData.get('carrier'),
-      unlocked: formData.get('unlocked'),
-      powers_on: formData.get('powers_on'),
-      condition: formData.get('condition'),
-      accessories: formData.get('accessories'),
-      imei: formData.get('imei'),
-      preferred_contact: formData.get('preferred_contact'),
-      notes: formData.get('notes')
-    };
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/innovativeforeigners@gmail.com', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(data)
-      });
-      const result = await response.json();
-      status.style.display = 'block';
-      if(response.ok){
-        status.className = 'status success';
-        status.textContent = '✅ Quote request sent! We will contact you shortly.';
-        form.reset();
-      } else {
-        status.className = 'status error';
-        status.textContent = result.message || '❌ There was an issue sending your quote. Please try again.';
-      }
-    } catch(err){
-      status.style.display = 'block';
-      status.className = 'status error';
-      status.textContent = '⚠️ Network error. Please try again later.';
-      console.error(err);
+  imagePreview.addEventListener('click', (e) => {
+    if (e.target.classList.contains('remove-btn')) {
+      const index = e.target.getAttribute('data-index');
+      uploadedImages.splice(index, 1);
+      e.target.parentElement.remove();
     }
   });
 </script>
 </body>
+</html>
